@@ -1,0 +1,44 @@
+/* Royal Villa: mobile layer (<=700px). Import AFTER globals.css so it wins on equal specificity. */
+.top{display:none}
+
+@media(max-width:700px){
+/* Rhythm: one type scale, left-aligned reading, generous air */
+h2{font-size:2.4rem;line-height:1.08;margin-bottom:18px}
+
+/* Hero: text anchored bottom-left like an editorial cover */
+.hero>div{align-items:flex-start;text-align:left;padding:0 22px 84px}
+.hero p{max-width:30ch}
+
+/* Villa index: compact 2x2 grid instead of a swipe strip */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;scroll-snap-type:none;padding:0 20px 8px}
+.card{flex:none;height:auto;aspect-ratio:4/5}
+.card>div{padding:56px 10px 14px;text-align:center}
+.card h3{font-size:1.2rem}
+.card p,.card:hover p,.card:focus p{display:none}
+
+/* Villa detail: text, then staggered collage, then spec rows */
+.detail{padding:64px 20px 56px;gap:28px}
+.detail .copy{text-align:left}
+.detail .copy h2{font-size:2.6rem}
+.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:24px 0 28px;border-top:1px solid #1b20331f}
+.detail dl div{padding:16px 0;border-bottom:1px solid #1b20331f}
+.detail dl div:last-child{grid-column:1/-1}
+.detail dt{font-size:.8rem}
+.detail dd{font-size:1.4rem;line-height:1.25}
+.detail .copy .btn{width:auto;background:none;color:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:14px 30px;font-size:1.05rem}
+.detail .copy .btn:hover{background:var(--navy);color:var(--white);transform:none}
+
+.detail .collage{order:-1;display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+.detail .collage img{grid-column:1/10;grid-row:1;height:300px}
+.detail .collage img+img{display:block;grid-column:5/13;grid-row:2;height:200px;margin-top:-64px;border:6px solid var(--white)}
+.detail:nth-of-type(even) .collage img+img{border-color:var(--pearl)}
+
+/* Amenities and location */
+.dark h2{text-align:left;padding-inline:8px}
+.grid{grid-auto-rows:190px;gap:6px}
+.split>div:first-child{text-align:left}
+
+/* Scroll-to-top, stacked above the WhatsApp button */
+.top{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border:0;border-radius:50%;background:var(--navy);color:var(--light);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .4s var(--ease)}
+.top.show{opacity:1;pointer-events:auto;transform:none}
+}

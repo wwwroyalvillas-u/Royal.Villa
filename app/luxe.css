@@ -1,0 +1,52 @@
+/* Royal Villa: luxury buttons and villa-card hover. Imported last so it wins. */
+
+/* ── Buttons: gold gradient, inner frame, light sweep on hover ── */
+.btn,.nav nav .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+padding:16px 40px;border:1px solid #f0e2bd;border-radius:0;
+background:linear-gradient(135deg,#ecd9a6 0%,#c2a15f 48%,#9c7a38 100%);background-size:200% 200%;background-position:0 0;
+color:var(--deep);font:400 1.05rem var(--head);line-height:1.2;letter-spacing:.16em;text-transform:uppercase;text-align:center;
+box-shadow:0 10px 28px #c2a15f40,inset 0 1px 0 #fff8;
+transition:transform .6s var(--ease),box-shadow .6s var(--ease),background-position .8s var(--ease),color .4s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,#ffffff80 50%,transparent 70%);transform:translateX(-130%);transition:transform 1s var(--ease)}
+.btn::after{content:"";position:absolute;inset:4px;z-index:-1;border:1px solid #0a112840;pointer-events:none;transition:border-color .4s}
+.btn:hover,.nav nav .btn:hover{background-position:100% 100%;transform:translateY(-3px);box-shadow:0 18px 44px #c2a15f66,inset 0 1px 0 #fff8}
+.btn:hover::before{transform:translateX(130%)}
+.btn:active{transform:translateY(-1px)}
+
+/* Nav button is a little smaller */
+.nav nav .btn{padding:13px 28px;font-size:.95rem}
+
+/* Dark royal button in the enquiry section */
+.enquire form .btn{background:linear-gradient(135deg,#16224d 0%,#0a1128 55%,#060b1c 100%);color:var(--light);border:1px solid var(--gold);box-shadow:0 14px 34px #0a112847}
+.enquire form .btn::before{background:linear-gradient(105deg,transparent 30%,#c2a15f66 50%,transparent 70%)}
+.enquire form .btn::after{border-color:#c2a15f59}
+.enquire form .btn:hover{color:var(--white);border-color:#f0e2bd;box-shadow:0 18px 44px #c2a15f4d}
+
+/* Scroll-to-top gets a gold ring */
+.top{border:1px solid var(--gold)}
+
+/* ── Villa cards: whole image goes black on hover, more content appears ── */
+.card::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none;transition:opacity .8s var(--ease)}
+.card>div{z-index:2}
+.card h3::after{content:"";display:block;width:40px;height:1px;margin-top:14px;background:var(--gold);transition:width .8s var(--ease)}
+.card-meta,.card-cta{max-height:0;opacity:0;overflow:hidden;transition:max-height .8s var(--ease),opacity .8s var(--ease),margin .8s var(--ease)}
+.card-meta{display:flex;gap:36px}
+.card-meta small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--light);opacity:.85}
+.card-meta b{display:block;margin-top:2px;font:300 1.4rem/1.25 var(--head);color:var(--white)}
+.card-cta{display:block;font:400 1.05rem var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.card:hover::before,.card:focus-visible::before{opacity:.82}
+.card:hover h3::after,.card:focus-visible h3::after{width:84px}
+.card:hover .card-meta,.card:focus-visible .card-meta{max-height:120px;opacity:1;margin-top:22px}
+.card:hover .card-cta,.card:focus-visible .card-cta{max-height:40px;opacity:1;margin-top:20px}
+.card p{font-size:1rem}
+
+@media(hover:none){.card-meta{max-height:120px;opacity:1;margin-top:22px}}
+
+/* ── Phone ── */
+@media(max-width:700px){
+.nav nav .btn{margin-top:20px;padding:16px;font:400 1.05rem var(--head);letter-spacing:.16em;text-transform:uppercase}
+.card-meta,.card-cta{display:none}
+.card::before{display:none}
+.detail .copy .btn{width:100%;padding:16px 24px;font-size:1rem;border:1px solid #f0e2bd;border-radius:0;background:linear-gradient(135deg,#ecd9a6 0%,#c2a15f 48%,#9c7a38 100%);background-size:200% 200%;color:var(--deep)}
+.detail .copy .btn:hover{background:linear-gradient(135deg,#ecd9a6 0%,#c2a15f 48%,#9c7a38 100%);background-size:200% 200%;background-position:100% 100%;color:var(--deep);transform:translateY(-3px)}
+}

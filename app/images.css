@@ -1,0 +1,26 @@
+/* Royal Villa: photo treatments for the new image set. Imported last so it wins. */
+
+/* ── Villa detail collage: soft depth ── */
+.detail .collage img{box-shadow:0 30px 70px #0a112833}
+
+/* ── FAQ photo under the heading ── */
+.faq-photo{position:relative;margin:40px 0 0;overflow:hidden;box-shadow:0 24px 60px #0a112826}
+.faq-photo img{height:280px;transition:transform 1.6s var(--ease)}
+.faq-photo:hover img{transform:scale(1.06)}
+.faq-photo::after{content:"";position:absolute;inset:12px;border:1px solid #e6d3a8b3;pointer-events:none}
+@media(max-width:900px){.faq-photo{margin-top:24px;text-align:left}.faq-photo img{height:240px}}
+
+/* ── Enquiry section on a photo ── */
+.enquire{position:relative;isolation:isolate;background-size:cover;background-position:center;background-attachment:fixed;color:var(--white)}
+.enquire::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#060b1ce0,#0a1128b3 50%,#060b1ce6)}
+.enquire h2{color:var(--white)}
+.enquire>div>p{opacity:.9}
+.enquire input,.enquire select{background:#f5f3eef2}
+.enquire form p{color:var(--light)}
+
+/* Gold button on the dark photo (replaces the navy one) */
+.enquire form .btn{background:linear-gradient(135deg,#ecd9a6 0%,#c2a15f 48%,#9c7a38 100%);background-size:200% 200%;color:var(--deep);border:1px solid #f0e2bd;box-shadow:0 14px 34px #00000059,inset 0 1px 0 #fff8}
+.enquire form .btn::before{background:linear-gradient(105deg,transparent 30%,#ffffff80 50%,transparent 70%)}
+.enquire form .btn::after{border-color:#0a112840}
+.enquire form .btn:hover{color:var(--deep);border-color:#f0e2bd;background-position:100% 100%;box-shadow:0 18px 44px #c2a15f66,inset 0 1px 0 #fff8}
+@media(max-width:700px){.enquire{background-attachment:scroll}}

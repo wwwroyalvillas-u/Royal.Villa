@@ -1,0 +1,46 @@
+/* Hero: copy bottom-left, enquiry form on the right. Imported after mobile.css so it wins. */
+.hero>.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:5%;align-items:end;justify-content:normal;padding:96px 7% 6vh}
+.hero-copy{align-self:end;position:relative;isolation:isolate}
+
+/* Soft local glow behind the text only: the rest of the photo stays untouched */
+.hero-copy::before{content:"";position:absolute;z-index:-1;inset:-30% -22% -14% -22%;pointer-events:none;
+background:radial-gradient(ellipse 62% 58% at 42% 50%,#060b1c8f 0,#060b1c52 48%,#060b1c00 100%)}
+
+/* Heading: slightly heavier, stronger shadow */
+.hero-copy h1{font-size:clamp(3rem,6.5vw,6.5rem);font-weight:400;color:#fff;text-shadow:0 1px 3px #0000008c,0 4px 28px #000000a6,0 0 64px #0000008c}
+.hero-copy h1 .sub{font-weight:400;color:#f3e2b5;text-shadow:0 1px 3px #000000a6,0 3px 22px #000000b3}
+.hero-copy>p{font-weight:400;color:#fff;text-shadow:0 1px 3px #0000008c,0 2px 16px #000000b3}
+
+/* Logo and menu: just a soft shadow and a very light fade behind the bar */
+.nav{background:linear-gradient(#0a11284d,#0a112800)}
+.scrolled .nav,.nav.open{background:var(--navy)}
+.logo{color:#f3e5c0;text-shadow:0 1px 12px #000000a6}
+.logo .crest{color:#f3e5c0;filter:drop-shadow(0 1px 6px #00000080)}
+.nav nav a:not(.btn){text-shadow:0 1px 10px #00000080}
+
+/* Glass form: very transparent */
+.hero-form{align-self:end;background:#060b1c40;-webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%);border:1px solid #e6d3a857;box-shadow:0 24px 60px #00000038;padding:28px 28px 24px;color:var(--white);text-shadow:0 1px 14px #0009;animation:rise 1.6s .35s var(--ease) both}
+.hero .hero-form h2{font-size:1.9rem;margin:0 0 6px;text-align:left}
+.hero .hero-form p{font-size:.95rem;line-height:1.5;margin:0;animation:none;opacity:.9}
+.hero-form form{max-width:none;margin:18px 0 0;gap:10px}
+.hero-form input,.hero-form select{padding:14px 16px;font-size:.95rem;background:#ffffff1c;color:var(--white);border:1px solid #ffffff38;text-shadow:none;transition:background .3s,border-color .3s}
+.hero-form input::placeholder{color:#ffffffbf}
+.hero-form input:focus,.hero-form select:focus{outline:0;background:#ffffff2e;border-color:var(--gold);box-shadow:none}
+.hero-form select option{color:#1b2033;background:#fff}
+.hero-form input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px #1b2340 inset;caret-color:#fff}
+.hero .hero-form .btn{width:100%;margin-top:6px;padding:15px;animation:none;text-shadow:none}
+.hero .hero-form form p{min-height:0;font-size:.85rem;color:var(--light);opacity:1}
+
+/* Tablet and phone: form hidden, original bottom-left layout restored */
+@media(max-width:900px){
+.hero>.hero-in{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 7% 11vh}
+.hero-form{display:none}
+.hero-copy h1{font-size:clamp(3rem,8.5vw,8rem)}
+.hero-copy::before{inset:-25% -12% -14% -12%}
+}
+@media(max-width:700px){
+.hero>.hero-in{padding:0 22px 84px}
+.hero-copy h1{font-size:clamp(2.6rem,13vw,3.8rem)}
+.nav .logo{font-size:.95rem;gap:3px}
+.nav .logo .crest{width:30px;height:30px}
+}

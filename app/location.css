@@ -1,0 +1,57 @@
+/* Royal Villa: hero heading refinement + Location Advantage section. Imported last so it wins. */
+
+/* ── Hero heading: two lines, size line in gold ── */
+.hero-copy h1 .sub{font-size:.56em;line-height:1.2;margin-top:.22em;color:var(--light);letter-spacing:.02em}
+.hero-copy h1 .sub::before{content:"";display:block;width:72px;height:1px;margin-bottom:.5em;background:var(--gold)}
+@media(max-width:700px){.hero-copy h1 .sub{font-size:.5em}.hero-copy h1 .sub::before{width:48px}}
+
+/* ── Location advantage ── */
+/* No bottom padding: the monument stands on the section's bottom edge */
+.advantage{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:stretch;padding:130px 7% 0;background:var(--pearl)}
+.adv-copy{align-self:center;padding-bottom:130px}
+.eyebrow{font:500 .78rem var(--sans),sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.adv-copy h2{margin-bottom:12px}
+.adv-time{display:flex;align-items:center;gap:24px;margin:10px 0 28px}
+.adv-time b{font:300 clamp(5rem,11vw,9rem)/.85 var(--head);color:var(--navy);letter-spacing:-.02em}
+.adv-time span{max-width:15ch;padding-left:24px;border-left:1px solid var(--gold);font:400 clamp(1.3rem,2vw,1.7rem)/1.25 var(--head);color:var(--ink)}
+.adv-copy>p:not(.eyebrow):not(.adv-time){max-width:52ch}
+.adv-points{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0 44px;border-top:1px solid #1b20331f}
+.adv-points li{padding:20px 16px 0 0}
+.adv-points li+li{padding-left:20px;border-left:1px solid #1b20331f}
+.adv-points b{display:block;font:300 clamp(1.8rem,3vw,2.6rem)/1.1 var(--head);color:var(--navy)}
+.adv-points small{display:block;margin-top:6px;font-size:.85rem;line-height:1.45;color:#6b6f7e}
+
+/* India Gate: big, flush with the bottom edge, rises up when scrolled into view, then floats gently */
+.adv-art{align-self:end;display:flex;align-items:flex-end;justify-content:center;margin:0;padding:0;overflow:hidden;border:0;background:none}
+.adv-art::before,.adv-art::after{content:none}
+.adv-art img{display:block;width:100%;max-width:720px;height:auto;margin-bottom:-10px;mix-blend-mode:multiply;
+transition:transform 2.4s var(--ease),opacity 1.6s var(--ease)}
+
+/* Before it scrolls into view: sunk below the bottom edge. Then it rises. */
+.adv-art.wait:not(.in){opacity:1;transform:none}
+.adv-art.wait:not(.in) img{transform:translateY(100%);opacity:0}
+.adv-art.in img{transform:none;opacity:1;transition-delay:.2s;animation:advfloat 5s ease-in-out 2.8s infinite alternate}
+
+/* Tiny float: 8px up and back. The image sits 10px below the edge, so the base never lifts off. */
+@keyframes advfloat{from{translate:0 0}to{translate:0 -8px}}
+
+/* ── Tablet and phone: text, then India Gate, then travel times standing on its base, then button ── */
+@media(max-width:1000px){
+.advantage{grid-template-columns:1fr;gap:0;padding:90px 7% 64px}
+.adv-copy{display:contents}
+.adv-copy>.eyebrow{order:1}
+.adv-copy>h2{order:2}
+.adv-copy>.adv-time{order:3}
+.adv-copy>p:not(.eyebrow):not(.adv-time){order:4;margin-bottom:36px}
+.adv-art{order:5;width:100%;max-width:520px;margin:0 auto}
+.adv-points{order:6;margin:0 0 28px}
+.advantage .btn{order:7;justify-self:start}
+}
+@media(max-width:700px){
+.advantage{padding:64px 20px 48px}
+.adv-time{gap:16px}.adv-time span{padding-left:16px}
+.adv-points li{padding-right:8px}.adv-points li+li{padding-left:12px}
+.adv-points small{font-size:.78rem}
+.advantage .btn{width:100%;justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){.adv-art.wait:not(.in) img{transform:none;opacity:1}.adv-art.in img{animation:none}}
