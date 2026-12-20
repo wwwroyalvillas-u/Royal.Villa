@@ -1,3 +1,4 @@
+import './fonts.css'
 import './globals.css'
 import './mobile.css'
 import './hero.css'
@@ -5,11 +6,8 @@ import './luxe.css'
 import './images.css'
 import './logo.css'
 import './location.css'
-import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { SITE, NAME, HERO } from '../lib/data'
 
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400'], variable: '--serif' })
-const sans = Manrope({ subsets: ['latin'], variable: '--sans' })
 const title = 'Luxury Villas in Ghaziabad from ₹2.61 Cr | Royal Villa'
 const description = 'Customisable luxury villas of 770 to 5,682 Sq. Yd. on the Delhi–Meerut Expressway, Ghaziabad, with golf course and club house. Book a private visit.'
 
@@ -22,5 +20,17 @@ export const metadata = {
 }
 
 export default function Layout({ children }) {
-  return <html lang="en-IN" className={`${serif.variable} ${sans.variable}`}><body>{children}</body></html>
+  return (
+    <html lang="en-IN">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@200..800&display=swap"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  )
 }
