@@ -1,6 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { PHONE, WA } from '../lib/data'
+import { PHONE } from '../lib/data'
+
+// Web3Forms access keys are public by design. The env var wins if set, otherwise this key is used.
+const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '90e49f94-6554-4235-b273-edd15bc87b2e'
 
 export function Crest() {
   return (
@@ -54,24 +57,44 @@ export function Nav() {
 
 export function Enquiry() {
   const [status, setStatus] = useState('')
+  const [sending, setSending] = useState(false)
+
   async function submit(e) {
     e.preventDefault()
-    const d = Object.fromEntries(new FormData(e.target))
-    const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
-    if (!key) {
-      window.location.assign(WA + encodeURIComponent(` Name: ${d.name}, Mobile: ${d.mobile}, Villa: ${d.villa}`))
-      return
-    }
+    if (sending) return
+    const form = e.target
+    const d = Object.fromEntries(new FormData(form))
+    if (!d.email) delete d.email
+
+    setSending(true)
     setStatus('Sending…')
     try {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ access_key: key, subject: 'New Royal Villa enquiry', ...d }) })
-      if (!(await r.json()).success) throw new Error()
-      e.target.reset(); setStatus('Thank you. We will call you shortly.')
-    } catch { setStatus(`Your enquiry was not sent. Please call ${PHONE}.`) }
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: W3F_KEY,
+          subject: 'New Royal Villa enquiry',
+          from_name: 'Royal.villa website',
+          message: `Mobile: ${d.mobile}${d.villa ? `, Preferred villa: ${d.villa}` : ''}`,
+          ...d,
+        }),
+      })
+      const res = await r.json()
+      if (!res.success) throw new Error(res.message)
+      form.reset()
+      setStatus('Thank you. We will call you shortly.')
+    } catch {
+      setStatus(`Your enquiry was not sent. Please call ${PHONE}.`)
+    } finally {
+      setSending(false)
+    }
   }
+
   return (
     <form onSubmit={submit}>
+      {/* Spam trap: hidden from people, bots tend to tick it */}
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} />
       <input name="name" autoComplete="name" placeholder="Full name" aria-label="Full name" required />
       <input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{10}" title="Enter 10 digits" placeholder="10-digit mobile" aria-label="Mobile number" required />
       <input name="email" type="email" autoComplete="email" placeholder="Email (optional)" aria-label="Email" />
@@ -79,7 +102,7 @@ export function Enquiry() {
         <option value="" disabled>Preferred villa</option>
         {['The Regent', 'The Marquess', 'The Sovereign', 'The Imperial'].map((v) => <option key={v}>{v}</option>)}
       </select>
-      <button className="btn">Request a private visit</button>
+      <button className="btn" disabled={sending}>{sending ? 'Sending…' : 'Request a private visit'}</button>
       <p role="status">{status}</p>
     </form>
   )
