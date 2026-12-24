@@ -2,7 +2,7 @@
 
 /* ── Cards ── */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px;margin-top:20px}
-.pgrid-4{grid-template-columns:repeat(4,1fr);margin-top:0}
+.pgrid-4{grid-template-columns:repeat(3,1fr);margin-top:0}
 
 .pcard{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#10193d 0%,#0a1128 60%,#060b1c 100%);color:var(--white);
 border:1px solid #c2a15f59;box-shadow:0 24px 60px #0a112833;transition:transform .8s var(--ease),box-shadow .8s var(--ease),border-color .6s}
@@ -33,6 +33,19 @@ font:500 .68rem var(--sans),sans-serif;letter-spacing:.2em;text-transform:upperc
 .projects-head{max-width:720px;margin:0 auto 64px;text-align:center}
 .projects-head h2{margin-bottom:16px}
 
+/* Featured project: the first card runs full width, photo beside details */
+.projects .pgrid-4>.pcard:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;margin-bottom:12px}
+.projects .pgrid-4>.pcard:first-child .pcard-img{aspect-ratio:auto;min-height:480px}
+.projects .pgrid-4>.pcard:first-child .pcard-img img{position:absolute;inset:0}
+.projects .pgrid-4>.pcard:first-child .pcard-img::after{display:none}
+.projects .pgrid-4>.pcard:first-child .pcard-body{justify-content:center;padding:56px 52px}
+.projects .pgrid-4>.pcard:first-child h3{font-size:clamp(2.4rem,3.6vw,3.4rem)}
+.projects .pgrid-4>.pcard:first-child .pcard-body>p{font-size:1.05rem}
+.projects .pgrid-4>.pcard:first-child .pcard-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0;padding:22px 0;
+border-top:1px solid #c2a15f40;border-bottom:1px solid #c2a15f40}
+.projects .pgrid-4>.pcard:first-child .pcard-specs b{font-size:1.5rem;color:var(--light)}
+.projects .pgrid-4>.pcard:first-child .btn{align-self:flex-start}
+
 /* ── Project page ── */
 .phero{position:relative;height:72svh;min-height:520px;overflow:hidden;background:var(--navy);color:var(--white)}
 .phero>img{height:100%;animation:zoom 9s var(--ease) both}
@@ -51,6 +64,11 @@ background:linear-gradient(#0a1128a6,#0a112800 35%,#0a112800 45%,#0a1128d9)}
 .pspecs div+div{padding-left:22px;border-left:1px solid #1b20331f}
 .pspecs small{display:block;font-size:.8rem;color:#6b6f7e}
 .pspecs b{display:block;margin-top:4px;font:300 1.7rem/1.2 var(--head);color:var(--navy)}
+/* Keeps a second row of specs lined up with the first */
+@media(min-width:701px){
+.pspecs div:nth-child(3n+4){padding-left:0;border-left:0}
+.pspecs div:nth-child(n+4){border-top:1px solid #1b20331f}
+}
 .phighlights{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}
 .phighlights li{position:relative;padding-left:26px}
 .phighlights li::before{content:"";position:absolute;left:0;top:.85em;width:14px;height:1px;background:var(--gold)}
@@ -78,14 +96,17 @@ background:linear-gradient(160deg,#10193d,#0a1128 60%,#060b1c);border:1px solid 
 .pmore{padding:130px 7%;background:var(--pearl)}
 
 /* ── Tablet ── */
-@media(max-width:1100px){
-.pgrid-4{grid-template-columns:1fr 1fr}
-}
 @media(max-width:1000px){
+.projects .pgrid-4>.pcard:first-child{grid-template-columns:1fr;margin-bottom:0}
+.projects .pgrid-4>.pcard:first-child .pcard-img{min-height:0;aspect-ratio:16/10}
+.projects .pgrid-4>.pcard:first-child .pcard-body{padding:32px 28px}
 .pbody{grid-template-columns:1fr;gap:56px;padding:90px 7%}
 .pside{position:static}
 .pgallery{grid-template-columns:1fr 1fr}
 .pgallery figure:first-child{grid-column:1/-1}
+}
+@media(max-width:900px){
+.pgrid-4{grid-template-columns:1fr}
 }
 
 /* ── Phone ── */
@@ -95,6 +116,10 @@ background:linear-gradient(160deg,#10193d,#0a1128 60%,#060b1c);border:1px solid 
 .detail .listings{margin-top:8px}
 .projects{padding:72px 20px}
 .projects-head{margin-bottom:36px}
+.projects .pgrid-4>.pcard:first-child .pcard-img{aspect-ratio:4/3}
+.projects .pgrid-4>.pcard:first-child .pcard-body{padding:24px 22px 28px}
+.projects .pgrid-4>.pcard:first-child .pcard-specs{grid-template-columns:1fr 1fr;margin:22px 0}
+.projects .pgrid-4>.pcard:first-child .btn{align-self:stretch}
 .phero{height:68svh;min-height:480px}
 .phero-in{padding:0 22px 48px}
 .phero h1{font-size:clamp(2.6rem,13vw,3.8rem)}
