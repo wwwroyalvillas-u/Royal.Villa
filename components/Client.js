@@ -45,17 +45,17 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   return (
     <header className={open ? 'nav open' : 'nav'}>
-      <a href="#top" className="logo" aria-label="Royal.villa"><Crest /><span>Royal<span className="dot">.</span>villa</span></a>
+      <a href="/#top" className="logo" aria-label="Royal.villa"><Crest /><span>Royal<span className="dot">.</span>villa</span></a>
       <button className="burger" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav onClick={() => setOpen(false)}>
-        <a href="#villas">Villas</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#faq">FAQ</a>
-        <a href="#enquire" className="btn">Enquire now</a>
+        <a href="/#villas">Villas</a><a href="/#amenities">Amenities</a><a href="/#location">Location</a><a href="/#faq">FAQ</a>
+        <a href="/#enquire" className="btn">Enquire now</a>
       </nav>
     </header>
   )
 }
 
-export function Enquiry() {
+export function Enquiry({ project }) {
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
 
@@ -74,9 +74,9 @@ export function Enquiry() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: W3F_KEY,
-          subject: 'New Royal Villa enquiry',
+          subject: project ? `New Royal Villa enquiry: ${project}` : 'New Royal Villa enquiry',
           from_name: 'Royal.villa website',
-          message: `Mobile: ${d.mobile}${d.villa ? `, Preferred villa: ${d.villa}` : ''}`,
+          message: `Mobile: ${d.mobile}${project ? `, Project: ${project}` : ''}${d.villa ? `, Preferred villa: ${d.villa}` : ''}`,
           ...d,
         }),
       })
@@ -95,6 +95,7 @@ export function Enquiry() {
     <form onSubmit={submit}>
       {/* Spam trap: hidden from people, bots tend to tick it */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} />
+      {project && <input type="hidden" name="project" value={project} />}
       <input name="name" autoComplete="name" placeholder="Full name" aria-label="Full name" required />
       <input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{10}" title="Enter 10 digits" placeholder="10-digit mobile" aria-label="Mobile number" required />
       <input name="email" type="email" autoComplete="email" placeholder="Email (optional)" aria-label="Email" />

@@ -6,6 +6,7 @@ import './luxe.css'
 import './images.css'
 import './logo.css'
 import './location.css'
+import './projects.css'
 import { SITE, NAME, HERO } from '../lib/data'
 
 const title = 'Luxury Villas in Ghaziabad from ₹2.61 Cr | Royal Villa'

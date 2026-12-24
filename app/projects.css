@@ -1,0 +1,110 @@
+/* Royal Villa: project cards, "Other projects" section and project detail page. Imported last. */
+
+/* ── Cards ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px;margin-top:20px}
+.pgrid-4{grid-template-columns:repeat(4,1fr);margin-top:0}
+
+.pcard{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#10193d 0%,#0a1128 60%,#060b1c 100%);color:var(--white);
+border:1px solid #c2a15f59;box-shadow:0 24px 60px #0a112833;transition:transform .8s var(--ease),box-shadow .8s var(--ease),border-color .6s}
+.pcard::after{content:"";position:absolute;inset:8px;border:1px solid #e6d3a826;pointer-events:none;transition:border-color .6s}
+.pcard:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 36px 80px #0a112855}
+.pcard:hover::after{border-color:#e6d3a866}
+.pcard-img{position:relative;display:block;overflow:hidden;aspect-ratio:4/3}
+.pcard-img img{height:100%;transition:transform 1.6s var(--ease)}
+.pcard:hover .pcard-img img{transform:scale(1.07)}
+.pcard-img::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(#0000,#0a1128e6);pointer-events:none}
+.pcard-badge{position:absolute;z-index:1;left:18px;top:18px;padding:6px 14px;background:#0a1128cc;border:1px solid #c2a15f80;color:var(--light);
+font:500 .68rem var(--sans),sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pcard-body{display:flex;flex-direction:column;flex:1;padding:26px 28px 30px}
+.pcard h3{font:300 1.9rem/1.15 var(--head);color:var(--white)}
+.pcard-line{display:block;width:44px;height:1px;margin:14px 0;background:var(--gold);transition:width .8s var(--ease)}
+.pcard:hover .pcard-line{width:88px}
+.pcard-body>p{margin:0;font-size:.95rem;line-height:1.6;color:#fffc;opacity:.85}
+.pcard-specs{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:auto;padding:22px 0 26px}
+.pcard-specs small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--light);opacity:.8}
+.pcard-specs b{display:block;margin-top:2px;font:300 1.25rem/1.25 var(--head);color:var(--white)}
+.pcard .btn{align-self:stretch}
+
+/* Cards inside each villa section: full width row under the text and photos */
+.detail .listings{grid-column:1/-1;order:5;margin-top:24px}
+
+/* ── Other projects section ── */
+.projects{padding:140px 7%;background:var(--pearl)}
+.projects-head{max-width:720px;margin:0 auto 64px;text-align:center}
+.projects-head h2{margin-bottom:16px}
+
+/* ── Project page ── */
+.phero{position:relative;height:72svh;min-height:520px;overflow:hidden;background:var(--navy);color:var(--white)}
+.phero>img{height:100%;animation:zoom 9s var(--ease) both}
+.phero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 7% 8vh;
+background:linear-gradient(#0a1128a6,#0a112800 35%,#0a112800 45%,#0a1128d9)}
+.phero h1{font-size:clamp(2.8rem,6.5vw,6rem);text-shadow:0 2px 24px #0000008c}
+.phero-text{max-width:56ch;margin-top:18px;font-size:1.15rem;text-shadow:0 1px 12px #000000a6}
+.crumb{display:flex;gap:10px;margin-bottom:18px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#fffc}
+.crumb a:hover{color:var(--light)}
+.crumb span{opacity:.5}
+
+.pbody{display:grid;grid-template-columns:1.5fr 1fr;gap:7%;align-items:start;padding:120px 7%}
+.pmain>p:not(.eyebrow){max-width:62ch;margin-bottom:18px}
+.pspecs{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0;border-top:1px solid #1b20331f}
+.pspecs div{padding:22px 16px 22px 0}
+.pspecs div+div{padding-left:22px;border-left:1px solid #1b20331f}
+.pspecs small{display:block;font-size:.8rem;color:#6b6f7e}
+.pspecs b{display:block;margin-top:4px;font:300 1.7rem/1.2 var(--head);color:var(--navy)}
+.phighlights{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}
+.phighlights li{position:relative;padding-left:26px}
+.phighlights li::before{content:"";position:absolute;left:0;top:.85em;width:14px;height:1px;background:var(--gold)}
+
+.pside{position:sticky;top:110px;padding:40px 34px 34px;text-align:center;color:var(--white);
+background:linear-gradient(160deg,#10193d,#0a1128 60%,#060b1c);border:1px solid #c2a15f66;box-shadow:0 30px 70px #0a112840}
+.pside .crest{width:54px;height:54px;margin-bottom:14px}
+.pside h2{font-size:2.1rem;margin-bottom:8px}
+.pside>p{opacity:.85}
+.pside form{max-width:none;margin:24px 0 0;gap:10px;text-align:left}
+.pside input,.pside select{padding:14px 16px;font-size:.95rem;background:#ffffff1c;color:var(--white);border:1px solid #ffffff38}
+.pside input::placeholder{color:#ffffffbf}
+.pside input:focus,.pside select:focus{outline:0;background:#ffffff2e;border-color:var(--gold)}
+.pside select option{color:#1b2033;background:#fff}
+.pside form .btn{width:100%;margin-top:6px}
+.pside form p{min-height:0;font-size:.85rem;color:var(--light)}
+.pcall{display:inline-block;margin-top:14px;font-size:.9rem;color:var(--light)}
+.pcall:hover{color:var(--white)}
+
+.pgallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:0 4% 4%}
+.pgallery figure{overflow:hidden;height:420px}
+.pgallery img{height:100%;transition:transform 1.4s var(--ease)}
+.pgallery figure:hover img{transform:scale(1.07)}
+
+.pmore{padding:130px 7%;background:var(--pearl)}
+
+/* ── Tablet ── */
+@media(max-width:1100px){
+.pgrid-4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1000px){
+.pbody{grid-template-columns:1fr;gap:56px;padding:90px 7%}
+.pside{position:static}
+.pgallery{grid-template-columns:1fr 1fr}
+.pgallery figure:first-child{grid-column:1/-1}
+}
+
+/* ── Phone ── */
+@media(max-width:700px){
+.pgrid,.pgrid-4{grid-template-columns:1fr;gap:20px}
+.pcard-body{padding:22px 22px 26px}
+.detail .listings{margin-top:8px}
+.projects{padding:72px 20px}
+.projects-head{margin-bottom:36px}
+.phero{height:68svh;min-height:480px}
+.phero-in{padding:0 22px 48px}
+.phero h1{font-size:clamp(2.6rem,13vw,3.8rem)}
+.phero-text{font-size:1rem}
+.pbody{padding:56px 20px;gap:44px}
+.pspecs{grid-template-columns:1fr}
+.pspecs div,.pspecs div+div{padding:16px 0;border-left:0;border-bottom:1px solid #1b20331f}
+.phighlights{grid-template-columns:1fr}
+.pside{padding:32px 22px 26px}
+.pgallery{grid-template-columns:1fr;padding:0 12px 12px;gap:8px}
+.pgallery figure{height:260px}
+.pmore{padding:72px 20px}
+}
