@@ -9,7 +9,7 @@ import './location.css'
 import './projects.css'
 import { SITE, NAME, HERO } from '../lib/data'
 
-const title = 'Luxury Villas in Ghaziabad from ₹2.61 Cr | Royal Villa'
+const title = 'Luxury Villas in Ghaziabad from ₹2.61 Cr | Royal Villas'
 const description = 'Customisable luxury villas of 770 to 5,682 Sq. Yd. on the Delhi–Meerut Expressway, Ghaziabad, with golf course and club house. Book a private visit.'
 
 export const metadata = {

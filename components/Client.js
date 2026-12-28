@@ -45,7 +45,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   return (
     <header className={open ? 'nav open' : 'nav'}>
-      <a href="/#top" className="logo" aria-label="Royal.villas"><Crest /><span>Royal<span className="dot">.</span>villa</span></a>
+      <a href="/#top" className="logo" aria-label="Royal.villas"><Crest /><span>Royal<span className="dot">.</span>Villas</span></a>
       <button className="burger" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav onClick={() => setOpen(false)}>
         <a href="/#villas">Villas</a><a href="/#amenities">Amenities</a><a href="/#location">Location</a><a href="/#faq">FAQ</a>
