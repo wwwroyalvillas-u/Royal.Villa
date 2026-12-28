@@ -45,7 +45,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   return (
     <header className={open ? 'nav open' : 'nav'}>
-      <a href="/#top" className="logo" aria-label="Royal.villa"><Crest /><span>Royal<span className="dot">.</span>villa</span></a>
+      <a href="/#top" className="logo" aria-label="Royal.villas"><Crest /><span>Royal<span className="dot">.</span>villa</span></a>
       <button className="burger" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav onClick={() => setOpen(false)}>
         <a href="/#villas">Villas</a><a href="/#amenities">Amenities</a><a href="/#location">Location</a><a href="/#faq">FAQ</a>
@@ -75,7 +75,7 @@ export function Enquiry({ project }) {
         body: JSON.stringify({
           access_key: W3F_KEY,
           subject: project ? `New Royal Villa enquiry: ${project}` : 'New Royal Villa enquiry',
-          from_name: 'Royal.villa website',
+          from_name: 'Royal.villas website',
           message: `Mobile: ${d.mobile}${project ? `, Project: ${project}` : ''}${d.villa ? `, Preferred villa: ${d.villa}` : ''}`,
           ...d,
         }),
